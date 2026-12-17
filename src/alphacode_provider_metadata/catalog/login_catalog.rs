@@ -619,7 +619,10 @@ pub const AIMLAPI_LOGIN_PROVIDER: LoginProviderDescriptor = LoginProviderDescrip
     menu_detail: "API key, hosted models from many vendors via one OpenAI-compatible API",
     recommended: false,
     target: LoginProviderTarget::OpenAiCompatible(AIMLAPI_PROFILE),
-    order: LoginProviderSurfaceOrder::new(Some(44), Some(44), Some(44), Some(44), Some(44)),
+    // Same rank as the AlphaCode Subscription entry and listed right after
+    // it in `LOGIN_PROVIDERS`, so the stable sort keeps the project's own
+    // product ahead and this multi-vendor gateway next to OpenRouter.
+    order: LoginProviderSurfaceOrder::new(Some(3), Some(3), Some(3), Some(3), Some(3)),
 };
 
 pub const ORCAROUTER_LOGIN_PROVIDER: LoginProviderDescriptor = LoginProviderDescriptor {
@@ -886,6 +889,7 @@ pub(crate) const LOGIN_PROVIDERS: [LoginProviderDescriptor; 65] = [
     OPENAI_LOGIN_PROVIDER,
     OPENAI_API_LOGIN_PROVIDER,
     ALPHACODE_LOGIN_PROVIDER,
+    AIMLAPI_LOGIN_PROVIDER,
     OPENROUTER_LOGIN_PROVIDER,
     BEDROCK_LOGIN_PROVIDER,
     AZURE_LOGIN_PROVIDER,
@@ -928,7 +932,6 @@ pub(crate) const LOGIN_PROVIDERS: [LoginProviderDescriptor; 65] = [
     ATRIA_LOGIN_PROVIDER,
     CODECRAFT_LOGIN_PROVIDER,
     UNIKEY_LOGIN_PROVIDER,
-    AIMLAPI_LOGIN_PROVIDER,
     LMSTUDIO_LOGIN_PROVIDER,
     OLLAMA_LOGIN_PROVIDER,
     DRAGONMETA_LOGIN_PROVIDER,

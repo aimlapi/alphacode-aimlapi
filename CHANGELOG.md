@@ -8,7 +8,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- AI/ML API (`aimlapi`) as an OpenAI-compatible provider: `alphacode login --provider aimlapi` or `AIMLAPI_API_KEY`. The model catalog keeps only chat-completion models from AI/ML API's `GET /v1/models`, which also lists image, video and speech endpoints.
+- AI/ML API (`aimlapi`) as an OpenAI-compatible provider: `alphacode login --provider aimlapi` or `AIMLAPI_API_KEY`. It is listed right after the AlphaCode Subscription in the login menus. The model catalog keeps only chat-completion models from AI/ML API's `GET /v1/models`, which also lists image, video and speech endpoints.
 
 ## [1.1.47]
 

@@ -859,14 +859,18 @@ mod tests {
         );
         assert_eq!(
             resolve_login_selection("7", &providers).map(|provider| provider.id),
-            Some("copilot")
+            Some("aimlapi")
         );
         assert_eq!(
             resolve_login_selection("8", &providers).map(|provider| provider.id),
-            Some("openrouter")
+            Some("copilot")
         );
         assert_eq!(
             resolve_login_selection("9", &providers).map(|provider| provider.id),
+            Some("openrouter")
+        );
+        assert_eq!(
+            resolve_login_selection("10", &providers).map(|provider| provider.id),
             Some("bedrock")
         );
         assert_eq!(
@@ -1115,6 +1119,31 @@ mod tests {
                 .any(|provider| provider.id == "aimlapi"),
             "aimlapi must be listed in the login menu"
         );
+    }
+
+    #[test]
+    fn aimlapi_directly_follows_the_alphacode_subscription_on_every_login_surface() {
+        use LoginProviderSurface::*;
+
+        // The project's own subscription stays ahead; AI/ML API comes next.
+        for (surface, list) in [
+            (CliLogin, cli_login_providers()),
+            (TuiLogin, tui_login_providers()),
+            (ServerBootstrap, server_bootstrap_login_providers()),
+            (AutoInit, auto_init_login_providers()),
+            (AuthStatus, auth_status_login_providers()),
+        ] {
+            let position = |id: &str| {
+                list.iter()
+                    .position(|candidate| candidate.id == id)
+                    .unwrap_or_else(|| panic!("{id} missing from {surface:?}"))
+            };
+            assert_eq!(
+                position("aimlapi"),
+                position("alphacode") + 1,
+                "aimlapi must directly follow alphacode on {surface:?}"
+            );
+        }
     }
 
     #[test]
