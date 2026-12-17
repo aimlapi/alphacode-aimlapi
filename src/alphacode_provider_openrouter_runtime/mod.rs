@@ -792,6 +792,10 @@ mod reasoning_effort_profile_tests;
 #[path = "llamacpp_compat_tests.rs"]
 mod llamacpp_compat_tests;
 
+#[cfg(test)]
+#[path = "aimlapi_catalog_tests.rs"]
+mod aimlapi_catalog_tests;
+
 #[path = "runtime_configuration.rs"]
 mod runtime_configuration;
 pub(crate) use runtime_configuration::apply_agentrouter_client_headers;

@@ -609,6 +609,19 @@ pub const TOKENROUTER_LOGIN_PROVIDER: LoginProviderDescriptor = LoginProviderDes
     order: LoginProviderSurfaceOrder::new(Some(5), Some(5), Some(5), Some(5), Some(5)),
 };
 
+pub const AIMLAPI_LOGIN_PROVIDER: LoginProviderDescriptor = LoginProviderDescriptor {
+    id: "aimlapi",
+    display_name: "AI/ML API",
+    auth_kind: LoginProviderAuthKind::ApiKey,
+    auth_state_key: LoginProviderAuthStateKey::OpenRouterLike,
+    auth_status_method: "API key",
+    aliases: &["aiml", "aiml-api", "aimlapi-com"],
+    menu_detail: "API key, hosted models from many vendors via one OpenAI-compatible API",
+    recommended: false,
+    target: LoginProviderTarget::OpenAiCompatible(AIMLAPI_PROFILE),
+    order: LoginProviderSurfaceOrder::new(Some(44), Some(44), Some(44), Some(44), Some(44)),
+};
+
 pub const ORCAROUTER_LOGIN_PROVIDER: LoginProviderDescriptor = LoginProviderDescriptor {
     id: "orcarouter",
     display_name: "OrcaRouter - API",
@@ -865,7 +878,7 @@ pub const MUSECODE_LOGIN_PROVIDER: LoginProviderDescriptor = LoginProviderDescri
     order: LoginProviderSurfaceOrder::new(Some(47), Some(47), Some(47), Some(47), Some(47)),
 };
 
-pub(crate) const LOGIN_PROVIDERS: [LoginProviderDescriptor; 64] = [
+pub(crate) const LOGIN_PROVIDERS: [LoginProviderDescriptor; 65] = [
     AUTO_IMPORT_LOGIN_PROVIDER,
     CLAUDE_LOGIN_PROVIDER,
     GRAPHROUTER_LOGIN_PROVIDER,
@@ -915,6 +928,7 @@ pub(crate) const LOGIN_PROVIDERS: [LoginProviderDescriptor; 64] = [
     ATRIA_LOGIN_PROVIDER,
     CODECRAFT_LOGIN_PROVIDER,
     UNIKEY_LOGIN_PROVIDER,
+    AIMLAPI_LOGIN_PROVIDER,
     LMSTUDIO_LOGIN_PROVIDER,
     OLLAMA_LOGIN_PROVIDER,
     DRAGONMETA_LOGIN_PROVIDER,

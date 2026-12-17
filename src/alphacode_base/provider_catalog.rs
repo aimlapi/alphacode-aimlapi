@@ -753,6 +753,14 @@ pub fn openai_compatible_profile_static_models(profile: OpenAiCompatibleProfile)
             push("minimax-m2.7");
             push("unikey-router");
         }
+        // AI/ML API chat models that support tools, vision and streaming in
+        // the live catalog. The full list comes from `GET /v1/models` once a
+        // key is configured.
+        "aimlapi" => {
+            push("deepseek/deepseek-v4.1-flash");
+            push("openai/gpt-5.4-mini");
+            push("anthropic/claude-sonnet-5.5");
+        }
         "atria" => {
             push("Atria-Dawn-Preview");
         }

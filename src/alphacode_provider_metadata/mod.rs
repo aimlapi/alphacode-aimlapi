@@ -1072,6 +1072,52 @@ mod tests {
     }
 
     #[test]
+    fn aimlapi_profile_uses_documented_openai_compatible_configuration() {
+        assert_eq!(AIMLAPI_PROFILE.id, "aimlapi");
+        assert_eq!(AIMLAPI_PROFILE.display_name, "AI/ML API");
+        assert_eq!(AIMLAPI_PROFILE.api_base, "https://api.aimlapi.com/v1");
+        assert_eq!(AIMLAPI_PROFILE.api_key_env, "AIMLAPI_API_KEY");
+        assert_eq!(AIMLAPI_PROFILE.env_file, "aimlapi.env");
+        assert_eq!(
+            AIMLAPI_PROFILE.default_model,
+            Some("deepseek/deepseek-v4.1-flash")
+        );
+        const { assert!(AIMLAPI_PROFILE.requires_api_key) };
+        assert!(
+            OPENAI_COMPAT_PROFILES
+                .iter()
+                .any(|profile| profile.id == AIMLAPI_PROFILE.id)
+        );
+
+        assert_eq!(
+            AIMLAPI_LOGIN_PROVIDER.auth_kind,
+            LoginProviderAuthKind::ApiKey
+        );
+        assert_eq!(
+            AIMLAPI_LOGIN_PROVIDER.auth_state_key,
+            LoginProviderAuthStateKey::OpenRouterLike
+        );
+        const { assert!(!AIMLAPI_LOGIN_PROVIDER.recommended) };
+        assert!(matches!(
+            AIMLAPI_LOGIN_PROVIDER.target,
+            LoginProviderTarget::OpenAiCompatible(target) if target.id == AIMLAPI_PROFILE.id
+        ));
+        for alias in ["aimlapi", "aiml", "aiml-api", "aimlapi-com"] {
+            assert_eq!(
+                resolve_login_provider(alias).map(|d| d.id),
+                Some("aimlapi"),
+                "alias {alias:?} must resolve to aimlapi"
+            );
+        }
+        assert!(
+            cli_login_providers()
+                .iter()
+                .any(|provider| provider.id == "aimlapi"),
+            "aimlapi must be listed in the login menu"
+        );
+    }
+
+    #[test]
     fn openai_compat_base_normalization_handles_all_four_user_forms() {
         // All four forms from the llama.cpp bug report must canonicalize.
         assert_eq!(

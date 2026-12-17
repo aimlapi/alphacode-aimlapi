@@ -114,6 +114,9 @@ pub(crate) fn parse_openai_compatible_models_response(raw_body: &str) -> Result<
 
     let mut models = Vec::new();
     for item in items {
+        if lists_non_chat_endpoint(item) {
+            continue;
+        }
         if let Some(model) = parse_model_info_value(item) {
             models.push(model);
         }
@@ -124,6 +127,19 @@ pub(crate) fn parse_openai_compatible_models_response(raw_body: &str) -> Result<
     }
 
     Ok(models)
+}
+
+/// Gateways such as AI/ML API list one row per model and endpoint, with the
+/// endpoint in `type` (`openai/chat-completions`, `openai/image-generations`,
+/// `anthropic/messages`, ...). Only the chat-completions rows are callable
+/// through this client, so the others would add image/video ids and
+/// duplicates to the picker. Plain `type` values without a `/` (for example
+/// `"model"` or `"chat"`) are left alone.
+fn lists_non_chat_endpoint(item: &Value) -> bool {
+    item.get("type")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .is_some_and(|kind| kind.contains('/') && kind != "openai/chat-completions")
 }
 
 /// Resolve a local server's initial model before constructing the synchronous

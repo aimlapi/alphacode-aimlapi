@@ -137,6 +137,8 @@ pub enum ProviderChoice {
     Codecraft,
     #[value(alias = "getunikey", alias = "unikey-ai")]
     Unikey,
+    #[value(alias = "aiml", alias = "aiml-api", alias = "aimlapi-com")]
+    Aimlapi,
     #[value(alias = "orca-router", alias = "orca-router-api")]
     Orcarouter,
     #[value(
@@ -218,6 +220,7 @@ impl ProviderChoice {
             Self::Tokenrouter => "tokenrouter",
             Self::Codecraft => "codecraft",
             Self::Unikey => "unikey",
+            Self::Aimlapi => "aimlapi",
             Self::Orcarouter => "orcarouter",
             Self::OrcarouterOauth => "orcarouter-oauth",
             Self::OpenaiCompatible => "openai-compatible",
@@ -437,6 +440,10 @@ const PROVIDER_CHOICE_LOGIN_PROVIDERS: &[(ProviderChoice, LoginProviderDescripto
     (
         ProviderChoice::Unikey,
         crate::provider_catalog::UNIKEY_LOGIN_PROVIDER,
+    ),
+    (
+        ProviderChoice::Aimlapi,
+        crate::provider_catalog::AIMLAPI_LOGIN_PROVIDER,
     ),
     (
         ProviderChoice::Orcarouter,
@@ -979,6 +986,7 @@ async fn init_provider_with_options(
         | ProviderChoice::Tokenrouter
         | ProviderChoice::Codecraft
         | ProviderChoice::Unikey
+        | ProviderChoice::Aimlapi
         | ProviderChoice::Orcarouter
         | ProviderChoice::OrcarouterOauth
         | ProviderChoice::OpenaiCompatible => {

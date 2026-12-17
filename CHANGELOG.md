@@ -4,6 +4,12 @@ All notable changes to Alphacode are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- AI/ML API (`aimlapi`) as an OpenAI-compatible provider: `alphacode login --provider aimlapi` or `AIMLAPI_API_KEY`. The model catalog keeps only chat-completion models from AI/ML API's `GET /v1/models`, which also lists image, video and speech endpoints.
+
 ## [1.1.47]
 
 ### Improved

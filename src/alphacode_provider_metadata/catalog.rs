@@ -617,6 +617,24 @@ pub const UNIKEY_PROFILE: OpenAiCompatibleProfile = OpenAiCompatibleProfile {
     requires_api_key: true,
 };
 
+pub const AIMLAPI_PROFILE: OpenAiCompatibleProfile = OpenAiCompatibleProfile {
+    id: "aimlapi",
+    display_name: "AI/ML API",
+    // OpenAI-compatible gateway (https://docs.aimlapi.com): chat
+    // completions with SSE streaming, tool calling and vision for hosted
+    // models from many vendors behind one key, sent as
+    // `Authorization: Bearer`. `GET /v1/models` also lists image, video,
+    // speech and embedding models; the catalog parser keeps only the
+    // `openai/chat-completions` entries. The default is a cheap model that
+    // supports tools, vision and streaming in the live catalog.
+    api_base: "https://api.aimlapi.com/v1",
+    api_key_env: "AIMLAPI_API_KEY",
+    env_file: "aimlapi.env",
+    setup_url: "https://aimlapi.com/app/keys",
+    default_model: Some("deepseek/deepseek-v4.1-flash"),
+    requires_api_key: true,
+};
+
 pub const ORCAROUTER_PROFILE: OpenAiCompatibleProfile = OpenAiCompatibleProfile {
     id: "orcarouter",
     display_name: "OrcaRouter",
@@ -685,7 +703,7 @@ pub const MUSECODE_PROFILE: OpenAiCompatibleProfile = OpenAiCompatibleProfile {
     requires_api_key: true,
 };
 
-pub(crate) const OPENAI_COMPAT_PROFILES: [OpenAiCompatibleProfile; 50] = [
+pub(crate) const OPENAI_COMPAT_PROFILES: [OpenAiCompatibleProfile; 51] = [
     GMICLOUD_PROFILE,
     OPENCODE_PROFILE,
     OPENCODE_GO_PROFILE,
@@ -732,6 +750,7 @@ pub(crate) const OPENAI_COMPAT_PROFILES: [OpenAiCompatibleProfile; 50] = [
     UNOROUTER_PROFILE,
     CODECRAFT_PROFILE,
     UNIKEY_PROFILE,
+    AIMLAPI_PROFILE,
     ORCAROUTER_PROFILE,
     OPENAI_COMPAT_PROFILE,
     ATRIA_PROFILE,
@@ -743,6 +762,7 @@ mod login_catalog;
 pub use login_catalog::AGENTROUTER_ANTHROPIC_LOGIN_PROVIDER;
 pub use login_catalog::AGENTROUTER_LOGIN_PROVIDER;
 pub use login_catalog::AI302_LOGIN_PROVIDER;
+pub use login_catalog::AIMLAPI_LOGIN_PROVIDER;
 pub use login_catalog::ALIBABA_CODING_PLAN_LOGIN_PROVIDER;
 pub use login_catalog::ALPHACODE_LOGIN_PROVIDER;
 pub use login_catalog::ANTHROPIC_API_LOGIN_PROVIDER;

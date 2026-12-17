@@ -287,3 +287,33 @@ fn orcarouter_choices_cover_both_login_paths() {
         );
     }
 }
+
+/// `--provider aimlapi` must map to the AI/ML API login entry and its
+/// OpenAI-compatible profile, and every alias must parse.
+#[test]
+fn aimlapi_choice_round_trips_through_the_catalog() {
+    let provider = login_provider_for_choice(&ProviderChoice::Aimlapi)
+        .expect("aimlapi choice must map to a login provider");
+    assert_eq!(provider.id, "aimlapi");
+    assert_eq!(
+        choice_for_login_provider(provider),
+        Some(ProviderChoice::Aimlapi)
+    );
+    assert_eq!(ProviderChoice::Aimlapi.as_arg_value(), "aimlapi");
+
+    let profile = profile_for_choice(&ProviderChoice::Aimlapi)
+        .expect("aimlapi must resolve to an OpenAI-compatible profile");
+    assert_eq!(profile.api_base, "https://api.aimlapi.com/v1");
+    assert_eq!(profile.api_key_env, "AIMLAPI_API_KEY");
+    assert_eq!(profile.env_file, "aimlapi.env");
+    assert!(profile.requires_api_key);
+
+    for alias in ["aimlapi", "aiml", "aiml-api", "aimlapi-com"] {
+        assert_eq!(
+            ProviderChoice::from_str(alias, true).ok(),
+            Some(ProviderChoice::Aimlapi),
+            "alias {} should parse to ProviderChoice::Aimlapi",
+            alias
+        );
+    }
+}
